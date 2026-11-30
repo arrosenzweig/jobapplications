@@ -107,6 +107,12 @@ Work down this ladder before concluding anything:
 5. **If it still cannot be read, say so and record it.** Never infer "nothing posted"
    from silence, and never fill a field from an aggregator. Aggregators showed Airbnb,
    Bain and Workday reqs as open after the employer had pulled them.
+6. **A careers site is not the applicant system, and the two disagree.** On 30 Nov 2026
+   `careers.adobe.com` served "the job you are trying to apply for has been filled" for all
+   six 2027 MBA intern reqs while Adobe's own Workday board listed every one of them as live
+   and accepting. The Workday board is where applications are actually taken, so it wins.
+   Before closing a role on the strength of a careers-site page, check the ATS underneath it
+   — and if the link on a row points at a page that lies, change the link.
 
 Screen on the **job description**, not just the title. A "Summer Associate" or "FP&A"
 title may still be strategy work; a "strategy" title may not be.

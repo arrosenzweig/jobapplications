@@ -94,6 +94,27 @@ the page is plainly not a job posting, skip it, leave the stub parked, and name 
 report so she can fix or delete it. A junk row is worse than an empty queue: it has to be found
 and removed by hand, and it makes every count on the board wrong until it is.
 
+## 2b. You are not the only writer
+
+A scheduled task and a live session share this one checkout, and on 30 Nov 2026 they edited
+`data.js` within minutes of each other. The second write was made from a copy read *before*
+the first, so it silently undid six corrections. Nothing warned either of them.
+
+So, every run, without exception:
+
+```powershell
+git -C <repo> pull --rebase origin main
+git -C <repo> status --short      # must be clean before you start
+```
+
+If the working tree is **not** clean, something else is mid-edit: stop, change nothing, and
+say so. Then **re-read `data.js` immediately before you write it** — not the copy you read
+while researching, which may be minutes stale. Commit and push as soon as the edit is done
+rather than batching, so the window where two writers can diverge stays as small as possible.
+
+If your push is rejected, do not force it. Pull, re-read, re-apply your change on top, and
+check the other writer's edit did not already cover it.
+
 ## 3. Write it in
 
 Edit `data.js` with a small Python script in the scratchpad, in the style of the daily-check
