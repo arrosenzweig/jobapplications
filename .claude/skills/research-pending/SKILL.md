@@ -149,8 +149,11 @@ deleted, and any note she wrote on the stub is carried onto the real row.
   real application record; clearing it once already destroyed data that could not be recovered.
 - Never test against the normal URL. Load the page with **`?sandbox=1`**, which swaps in a
   throwaway storage key.
-- Never delete `pending-roles.json` from Downloads. It is hers, it is harmless, and a deleted
-  queue cannot be re-read if your run goes wrong.
+- Never delete `pending-roles.json` from Downloads on your own initiative. It is hers, it is
+  harmless, and a deleted queue cannot be re-read if your run goes wrong. If she *asks* for a
+  clear-out, that is fine and nothing is lost: the dashboard regenerates the file from her saved
+  state whenever she presses **Send pending to research**. She cleared ten accumulated copies on
+  30 Nov 2026, after a bug had each new file repeating the whole history.
 
 ## 6. Report
 
