@@ -745,7 +745,7 @@ const SEED_ROLES = [
  location:'Multiple US offices',
  deadline:'2026-11-13', status:'confirmed', url:'https://www.google.com/about/careers/applications/jobs/results/121103710599160518-mba-intern-summer-2027',
  why:'Umbrella req routing into Business Strategy, Product Management, Corporate Development, Finance, Marketing, Operations, People Ops and Sales — a single door onto three of your four target functions, with team preference expressed in the application. THIS is the US req.',
- note:'VERIFIED: 13 Nov 2026 — re-confirmed on the Google posting. Deadline is TODAY.\nDEADLINE FLAG: CLOSES TODAY, 13 Nov 2026. Google reviews on a rolling basis through Q1 2027.\nROUTE: Handshake lists Chicago and Seattle.\nROUTE: Requires attending an MBA programme IN THE US. Interviews run rolling through Q1 2027, and Google warns reqs can close early once projects fill.\nELIGIBILITY: Requires attending an MBA programme IN THE US\nNOTE: STILL OPEN as of today. 12 consecutive weeks May–Sep 2027.'},
+ note:'VERIFIED: 30 Nov 2026 — re-confirmed on the Google posting. Deadline is TODAY.\nDEADLINE FLAG: CLOSES TODAY, 13 Nov 2026. Google reviews on a rolling basis through Q1 2027.\nROUTE: Handshake lists Chicago and Seattle.\nROUTE: Requires attending an MBA programme IN THE US. Interviews run rolling through Q1 2027, and Google warns reqs can close early once projects fill.\nELIGIBILITY: Requires attending an MBA programme IN THE US\nNOTE: STILL OPEN as of today. 12 consecutive weeks May–Sep 2027.\nNOTE: 30 Nov 2026 — LINK IS DEAD. Google’s careers page now answers "Job not found. This job may have been taken down." The 13 Nov deadline had already passed and this row is archived, so nothing is lost — but the link no longer leads anywhere and is kept only as a record of what was applied for.'},
 
 {cat:'tech', track:'strategy', company:'Meta', title:'Business Product Strategy Intern (MBA)',
  location:'Menlo Park, CA',
@@ -755,9 +755,9 @@ const SEED_ROLES = [
 
 {cat:'tech', track:'strategy', company:'Atlassian', title:'Product Management Intern — Summer 2027',
  location:'San Francisco, CA · Remote (US)',
- deadline:'2027-01-15', status:'rolling', url:'https://www.atlassian.com/company/careers/details/10992806',
+ deadline:'', status:'notposted', url:'https://www.atlassian.com/company/careers/all-jobs',
  why:'One of the few genuinely remote-eligible product roles on this dashboard, which matters given remote is fine for you. Atlassian PM work is strategy-heavy and well documented.',
- note:'VERIFIED: 5 Nov 2026\nDEADLINE FLAG: The Summer 2027 PM intern req was confirmed open as of 9 Oct 2026, rolling.\nNOTE: 12 weeks, May/June to Aug/Sep 2027.'},
+ note:'VERIFIED: 30 Nov 2026\nDEADLINE FLAG: The Summer 2027 PM intern req was confirmed open as of 9 Oct 2026, rolling.\nNOTE: 12 weeks, May/June to Aug/Sep 2027.\nNOTE: 30 Nov 2026 — CANNOT BE CONFIRMED, and this row has been downgraded rather than left looking live. The direct link returns HTTP 404. Atlassian runs campus hiring through iCIMS (campus-globalcareers-atlassian.icims.com and campus-americas.icims.com) and both return empty results to an automated search, so whether a Summer 2027 product management intern req exists cannot be established from here. The 15 Jan date was my estimate and has been removed rather than left as a date for a role that may not exist. The link now goes to Atlassian’s all-jobs page — search it yourself, or send me a direct req link and it gets filled in properly.'},
 
 {cat:'tech', track:'strategy', company:'Databricks', title:'Product Management Intern (Summer 2027)',
  location:'San Francisco, CA · Mountain View, CA',
@@ -853,9 +853,9 @@ const SEED_ROLES = [
 
 {cat:'tech', track:'other', company:'Amazon', title:'Finance Leadership Development Program — MBA, Summer 2027',
  location:'Seattle, WA · Arlington, VA',
- deadline:'2026-12-15', status:'rolling', url:'https://www.amazon.jobs/en/search?base_query=2027+MBA+Finance+Leadership+Development+Program',
+ deadline:'2026-12-15', status:'rolling', url:'https://www.amazon.jobs/en/jobs/10492198/2027-mba-finance-leadership-development-program-fldp-internship',
  why:'Corporate finance rotation feeding Amazon’s FP&A and business-finance organisation.',
- note:'ELIGIBILITY: Same MBA conferral window as the PM reqs (Dec 2027–Jun 2028).\nNOTE: ESTIMATED.'},
+ note:'ELIGIBILITY: Same MBA conferral window as the PM reqs (Dec 2027–Jun 2028).\nNOTE: ESTIMATED.\nNOTE: 30 Nov 2026 — LINK FIXED. The old link landed on Amazon’s generic job-search page with no posting on it, so this row looked live while pointing at nothing. It now goes to the real req, job ID 10492198, which is open. Amazon also runs a FULL-TIME version of the same programme (job ID 10610940, "FLDP FTE") — do not apply to that one by mistake, it is a post-graduation role.'},
 
 {cat:'tech', track:'other', company:'Nvidia', title:'Technical Product Marketing MBA Intern, AI Infrastructure — Summer 2027',
  location:'Santa Clara, CA',
@@ -996,9 +996,9 @@ const SEED_ROLES = [
 
 {cat:'other', track:'other', company:'GE Aerospace', title:'Summer 2027 Intern — HR / Financial Management Program (master’s eligible)',
  location:'Cincinnati, OH · Evendale, OH',
- deadline:'2027-01-31', status:'rolling', url:'https://careers.geaerospace.com/global/en/search-results?keywords=2027%20intern',
+ deadline:'', status:'notposted', url:'https://careers.geaerospace.com/global/en/search-results?keywords=2027%20intern',
  why:'GE Aerospace has no MBA strategy or corporate development internship. The closest master’s-eligible reqs are HR (10–12 weeks, including acquisition integration) and the Financial Management Program (Commercial Finance, Supply Chain Finance, FP&A).',
- note:'ROUTE: If GE matters, email a recruiter about a strategy seat — it is not on the board.\nNOTE: ESTIMATED. ~48 US reqs titled 2027 live in early Oct. HR req requires a business or HR master’s and 3.0 GPA, Cincinnati-based, and can lead into the HR Leadership Program.'},
+ note:'ROUTE: If GE matters, email a recruiter about a strategy seat — it is not on the board.\nNOTE: ESTIMATED. ~48 US reqs titled 2027 live in early Oct. HR req requires a business or HR master’s and 3.0 GPA, Cincinnati-based, and can lead into the HR Leadership Program.\nNOTE: 30 Nov 2026 — CANNOT BE CONFIRMED. The link lands on GE Aerospace’s search page with NO results on it ("Didn’t find what you’re looking for?"), and its Workday tenant rejects an automated search, so no Summer 2027 intern req can be confirmed to exist. Downgraded from a live rolling role with an invented 31 Jan date to not-posted with no date, because a confident-looking row pointing at an empty search is worse than an honest blank.'},
 
 {cat:'other', track:'other', company:'Disney', title:'Accounting & Finance Rotation Program / other MBA tracks, Summer 2027',
  location:'Burbank, CA (Los Angeles) · Orlando, FL',
@@ -1078,6 +1078,8 @@ const SEED_ROLES = [
    YOUR eyes, or a job alert set up in your own account. Anything not on this list
    is read directly from the employer's own board. */
 const MANUAL_BOARDS = {
+  'Atlassian':'Campus hiring runs through iCIMS (campus-globalcareers-atlassian.icims.com, campus-americas.icims.com) and both return empty results to an automated search, while direct atlassian.com job links 404 once a req moves. Confirmed 30 Nov 2026.',
+  'GE Aerospace':'Its careers search renders in the browser only and returns an empty page to a fetch; the Workday tenant rejects an automated query. Confirmed 30 Nov 2026.',
   'IBM':'Avature. Answers automated requests with HTTP 202 and an empty body; every other IBM route 404s or serves a generic landing page. Confirmed 25 Nov 2026. The Corporate Strategy Summer Consultant req on this board was only captured because Alexandria pasted the page text - that is the working route for IBM.',
   'Delta':'Avature, and careers.delta.com does not resolve at all (NXDOMAIN). Confirmed 15 Nov 2026.',
   'Disney':'Migrated to join.disneycareers.com, JavaScript-only. Its own search returns an empty result even for terms that must match. A single job URL can be read if you have it. Confirmed 24 Nov 2026.',
