@@ -406,7 +406,7 @@
 
 <!-- Bump ?v= whenever data.js changes, otherwise browsers serve a stale cached copy
      and the dashboard silently shows old deadlines. -->
-<script src="data.js?v=20261130-154508-1fb13ea"></script>
+<script src="data.js?v=20261130-163853-769a253"></script>
 <script>
 /* Countdowns run off the real current date, not the research date, so
    "in N days" stays correct every time the dashboard is opened.
@@ -441,6 +441,39 @@ function save(){
 
 /* ================= derived roles ================= */
 let ROLES = [];
+/* ---- is this parked link already a researched row? ------------------------
+   Two places need this answer: the board, which must not show a placeholder
+   next to the finished row, and the hand-off, which must not keep sending back
+   links that are already done. They were separate implementations once, drifted
+   apart, and the result was eleven researched roles being re-sent as "pending"
+   again and again. One function now, used by both.
+
+   The same job is reachable at more than one address: Workday serves a req with
+   and without an /en-US/ segment and re-slugs it with "-1" when republished, and
+   Adobe buries its R-number at the end of a slug. So a requisition number is
+   matched as well as the URL itself. */
+const normUrl = u => String(u||'').trim().replace(/\/+$/,'').toLowerCase();
+const idOf = u => {
+  const s = String(u||'');
+  const m = s.match(/JR\d{5,}/i)                     // Workday, e.g. JR2029639
+            || s.match(/R\d{6}(?!\d)/)               // Adobe     R173508, incl. ..._R173508
+            || s.match(/[?&]jobid=(\d{4,})/i)        // bain.com  ?jobid=109572
+            || s.match(/\/job\/(\d{5,})(?:\/|$)/)    // Disney    /job/10163693/slug
+            || s.match(/\/(\d{5,})(?:[?#]|$)/);      // Bain ATS  /slug/109572
+  return m ? String(m[1]||m[0]).toUpperCase() : '';
+};
+/* Returns the researched role's key, or '' when the link is genuinely new. */
+function researchedKeyFor(url){
+  if(!url) return '';
+  const live = SEED_ROLES.filter(r=>r.url && !S.deleted.includes(keyOf(r)));
+  const byUrl = live.find(r=>normUrl(r.url)===normUrl(url));
+  if(byUrl) return keyOf(byUrl);
+  const id = idOf(url);
+  if(!id) return '';
+  const byId = live.find(r=>idOf(r.url)===id);
+  return byId ? keyOf(byId) : '';
+}
+
 function build(){
   const seed = SEED_ROLES.map(r=>({...r, _seed:true, key:keyOf(r)}))
                          .filter(r=>!S.deleted.includes(r.key));
@@ -450,21 +483,6 @@ function build(){
      from the VIEW only — nothing is removed from your saved state, so if the seed
      row ever goes away the stub reappears exactly as you left it. A note you wrote
      on the stub is carried across to the real row. */
-  const normUrl = u => String(u||'').trim().replace(/\/+$/,'').toLowerCase();
-  /* The same job is often reachable at more than one address — Workday alone
-     serves a req with and without an /en-US/ segment, and re-slugs it with a
-     "-1" when it is republished. Matching the URL string alone would leave your
-     parked stub sitting beside the finished row as though it were a second job,
-     so a requisition number, where the link carries one, is matched too. */
-  const idOf = u => {
-    const s = String(u||'');
-    const m = s.match(/JR\d{5,}/i)                     // Workday, e.g. JR2029639
-              || s.match(/R\d{6}(?!\d)/)              // Adobe     R173508, incl. ..._R173508
-              || s.match(/[?&]jobid=(\d{4,})/i)        // bain.com  ?jobid=109572
-              || s.match(/\/job\/(\d{5,})(?:\/|$)/)    // Disney    /job/10163693/slug
-              || s.match(/\/(\d{5,})(?:[?#]|$)/);      // Bain ATS  /slug/109572
-    return m ? String(m[1]||m[0]).toUpperCase() : '';
-  };
   const seedByUrl = new Map(seed.filter(r=>r.url).map(r=>[normUrl(r.url), r.key]));
   const seedById  = new Map(seed.filter(r=>idOf(r.url)).map(r=>[idOf(r.url), r.key]));
   const adopted = new Map();                       // stub key -> researched role key
@@ -1005,14 +1023,31 @@ document.getElementById('mSave').addEventListener('click',()=>{
    real run, so the download is no longer the only way out. Every hand-off also
    puts the links on your clipboard and shows them as selectable text, and the
    panel says plainly which of the three worked. */
+/* Only links that still need work. A stub whose posting has already been
+   researched stays in your saved state — nothing is deleted — but it must not
+   be handed over again, or every send repeats the whole history. */
 function pendingList(){
-  return S.custom.filter(r=>r.company===PENDING_CO).map(r=>r.url).filter(Boolean);
+  return S.custom.filter(r=>r.company===PENDING_CO && r.url && !researchedKeyFor(r.url))
+                 .map(r=>r.url);
 }
 function dropPendingFile(){
   const urls = pendingList();
-  if(!urls.length) return;
+  if(!urls.length){
+    // Say so rather than doing nothing, which reads as a broken button.
+    const done = S.custom.filter(r=>r.company===PENDING_CO && r.url).length;
+    document.getElementById('pendingText').value = '';
+    document.getElementById('pendingMsg').innerHTML =
+      '<b>Nothing is waiting on research.</b> ' + (done
+        ? 'All ' + done + ' link' + (done===1?'':'s') + ' you have parked are already on the '+
+          'board as researched roles, so there is nothing to hand over. Any older '+
+          'pending-roles.json still in your Downloads folder is out of date — ignore it.'
+        : 'You have not parked any links.');
+    document.getElementById('pendingOut').style.display = 'block';
+    return;
+  }
   const payload = {generated:new Date().toISOString(), source:'mba-tracker',
-                   pending:S.custom.filter(r=>r.company===PENDING_CO)
+                   pending:S.custom.filter(r=>r.company===PENDING_CO && r.url
+                                              && !researchedKeyFor(r.url))
                                    .map(r=>({url:r.url, added:r.note, key:keyOf(r)}))};
   const text = urls.join('\n');
   let saved = false;
@@ -1221,7 +1256,7 @@ if(SANDBOX){
    fetched with a cache-busting query (and no-store) so it always comes from the
    network; if its build id differs from the one baked into this file, the page
    says so and offers a reload. Reloading loses nothing — state is in localStorage. */
-const BUILD_ID = '20261130-154508-1fb13ea';
+const BUILD_ID = '20261130-163853-769a253';
 async function checkForUpdate(){
   try{
     const res = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
