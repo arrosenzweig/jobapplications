@@ -406,7 +406,7 @@
 
 <!-- Bump ?v= whenever data.js changes, otherwise browsers serve a stale cached copy
      and the dashboard silently shows old deadlines. -->
-<script src="data.js?v=20261130-153735-ce49198"></script>
+<script src="data.js?v=20261130-154508-1fb13ea"></script>
 <script>
 /* Countdowns run off the real current date, not the research date, so
    "in N days" stays correct every time the dashboard is opened.
@@ -459,6 +459,7 @@ function build(){
   const idOf = u => {
     const s = String(u||'');
     const m = s.match(/JR\d{5,}/i)                     // Workday, e.g. JR2029639
+              || s.match(/R\d{6}(?!\d)/)              // Adobe     R173508, incl. ..._R173508
               || s.match(/[?&]jobid=(\d{4,})/i)        // bain.com  ?jobid=109572
               || s.match(/\/job\/(\d{5,})(?:\/|$)/)    // Disney    /job/10163693/slug
               || s.match(/\/(\d{5,})(?:[?#]|$)/);      // Bain ATS  /slug/109572
@@ -1220,7 +1221,7 @@ if(SANDBOX){
    fetched with a cache-busting query (and no-store) so it always comes from the
    network; if its build id differs from the one baked into this file, the page
    says so and offers a reload. Reloading loses nothing — state is in localStorage. */
-const BUILD_ID = '20261130-153735-ce49198';
+const BUILD_ID = '20261130-154508-1fb13ea';
 async function checkForUpdate(){
   try{
     const res = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
