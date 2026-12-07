@@ -107,7 +107,15 @@ Work down this ladder before concluding anything:
 5. **If it still cannot be read, say so and record it.** Never infer "nothing posted"
    from silence, and never fill a field from an aggregator. Aggregators showed Airbnb,
    Bain and Workday reqs as open after the employer had pulled them.
-6. **A careers site is not the applicant system, and the two disagree.** On 30 Nov 2026
+6. **A school board's expiry date is NOT the employer's deadline.** The Yale SOM CDO board,
+   Yale OCS and Handshake all retire listings on their own schedule, which says nothing about
+   whether the employer is still hiring. Two Amazon roles she was eligible for — the MBA
+   Leadership Development Program and the Leadership Accelerator — sat in Archived while both
+   requisitions were open with working Apply buttons, because a CDO expiry had been recorded as
+   `confirmed` and auto-archived the rows. A date is only `confirmed` when the EMPLOYER
+   published it. A date from a school board is at best an estimate, and belongs on a `rolling`
+   row with its source named in the note.
+7. **A careers site is not the applicant system, and the two disagree.** On 30 Nov 2026
    `careers.adobe.com` served "the job you are trying to apply for has been filled" for all
    six 2027 MBA intern reqs while Adobe's own Workday board listed every one of them as live
    and accepting. The Workday board is where applications are actually taken, so it wins.
