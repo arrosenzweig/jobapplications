@@ -130,7 +130,7 @@
   tr.st-offer select.stagesel{border-color:var(--ok);color:var(--ok);font-weight:650}
   /* Company is a short label, not a paragraph: cap it and let it wrap. */
   .co{font-weight:650;width:116px;max-width:116px;min-width:96px;overflow-wrap:break-word}
-  .research{max-width:430px;min-width:230px}
+  .title .needres{display:table;margin-top:5px}
   .needres{display:inline-block;font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:20px;
     background:var(--warn-soft);color:var(--warn)}
   .co .tag{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:20px;
@@ -406,7 +406,7 @@
 
 <!-- Bump ?v= whenever data.js changes, otherwise browsers serve a stale cached copy
      and the dashboard silently shows old deadlines. -->
-<script src="data.js?v=20261208-111725-825c0ca"></script>
+<script src="data.js?v=20261208-231112-06e5495"></script>
 <script>
 /* Countdowns run off the real current date, not the research date, so
    "in N days" stays correct every time the dashboard is opened.
@@ -617,7 +617,6 @@ function panelHTML(tab){
       <th class="sortable" data-k="company" data-tab="${tab}">Company <span class="arr">▲</span></th>
       <th class="sortable" data-k="title" data-tab="${tab}">Job Title <span class="arr">▲</span></th>
       <th class="sortable" data-k="location" data-tab="${tab}">Location <span class="arr">▲</span></th>
-      <th>Research</th>
       <th>Manage</th>
     </tr></thead>
     <tbody id="tb-${tab}"></tbody>
@@ -775,7 +774,7 @@ function render(tab){
     return s.dir==='asc'? c : -c;
   });
 
-  const nCols = isC||isA ? 6 : 8;
+  const nCols = isC||isA ? 5 : 7;
   g('tb').innerHTML = rows.length ? rows.map(r=>`
     <tr class="${isA?'arch':''} ${r.app.submitted&&!isApp?'done':''} ${r.decision==='dismissed'?'arch':''} ${stageClass(r)}">
       ${isC||isA?'':`
@@ -790,13 +789,11 @@ function render(tab){
       <td class="title"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"
           title="${r.viaBoard?'Opens the careers board — search there for this role':'Opens the job posting'}"
         >${esc(r.title)}<span class="ext">↗</span></a>${
-        r.appliedPending?`<span class="pending" data-at="${r.appliedAt}" title="Untick Submitted to cancel">moving to Applied in …</span>`:''}</td>
-      <td class="loc">${esc(r.location)}</td>
-      <td class="research">${r.needsResearch
-          ? '<span class="needres">Needs research — ask Claude to fill this in</span>'
-          : noteHTML(r.note, r.status)}${
+        r.appliedPending?`<span class="pending" data-at="${r.appliedAt}" title="Untick Submitted to cancel">moving to Applied in …</span>`:''}${
         r.viaBoard?'<span class="via" title="No stable direct link exists for this req — the link opens the board">via board</span>':''}${
+        r.needsResearch?'<span class="needres">Needs research — ask Claude to fill this in</span>':''}${
         r.mynote?`<span class="mynote">${esc(r.mynote)}</span>`:''}</td>
+      <td class="loc">${esc(r.location)}</td>
       <td>${manageBtns(r)}</td>
     </tr>`).join('')
     : `<tr><td colspan="${nCols}" class="empty">${isC?'Nothing left to consider — you have decided on all of them.':'No roles match those filters.'}</td></tr>`;
@@ -1256,7 +1253,7 @@ if(SANDBOX){
    fetched with a cache-busting query (and no-store) so it always comes from the
    network; if its build id differs from the one baked into this file, the page
    says so and offers a reload. Reloading loses nothing — state is in localStorage. */
-const BUILD_ID = '20261208-111725-825c0ca';
+const BUILD_ID = '20261208-231112-06e5495';
 async function checkForUpdate(){
   try{
     const res = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
