@@ -85,6 +85,32 @@ have changed. Work this order and stop when you have spent a reasonable effort:
    Company Job Boards tab, so the blind spot is visible to her instead of invisible to
    both of us. If a board later becomes readable, take it out of that list.
 
+### Run the discovery sweep — this is step 4, and it is not optional
+
+Re-verifying rows that already exist is not sourcing. For weeks the check confirmed known
+roles and found almost nothing new, while GoFundMe posted a second MBA role, Amazon opened a
+Corporate Business Development seat and NBCUniversal opened an LA finance-and-strategy
+internship — all missed until a proper sweep ran on 16 Dec 2026. She noticed before the process
+did.
+
+```powershell
+python -I tools/sweep.py
+```
+
+It queries every company board that can be read directly — Greenhouse, Lever, Ashby,
+SmartRecruiters, Workday and amazon.jobs — filters titles to MBA and business-side intern
+roles, and writes `sweep_hits.tsv`. Then diff those hits against `data.js` by requisition
+number and URL, and research only what is new.
+
+Keep the target list in that file current: when a new company is added to `BASE_COMPANIES`,
+add its board, and when a slug 404s (DoorDash, Snap and HubSpot all do today) find the right
+one rather than leaving the company unswept. Workday hosts rate-limit hard — the script backs
+off, but expect a run to take several minutes, and re-run the ones that return 429.
+
+**Screen every hit on its description before writing a row.** The same sweep turned up a
+Pinterest Product Manager intern paying $7,500–$10,000 a month and a Salesforce finance role
+that both look perfect and are both undergraduate-only.
+
 ### Finding a board that resists you
 
 Work down this ladder before concluding anything:
