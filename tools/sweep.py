@@ -111,6 +111,20 @@ def amazon(co, queries=('MBA intern 2027', 'MBA summer 2027')):
     return n
 
 
+
+def snapapi(co, _unused=None):
+    """Snap runs its own board. careers.snap.com/api/jobs returns every posting as
+       JSON in one call - found 20 Dec 2026 after the Greenhouse and Ashby slugs
+       all 404'd and the careers page turned out to render entirely client-side."""
+    d = json.loads(get('https://careers.snap.com/api/jobs'))
+    body = d.get('body') or []
+    for j in body:
+        s = j.get('_source') or j
+        record(co, s.get('id', ''), str(s.get('title', '')),
+               str(s.get('primary_location', '') or ''), s.get('absolute_url', ''))
+    return len(body)
+
+
 import urllib.parse  # noqa: E402
 
 TARGETS = [
@@ -125,7 +139,7 @@ TARGETS = [
     ('Dropbox', greenhouse, ('dropbox',)),
     ('Instacart', greenhouse, ('instacart',)),
     ('DoorDash', greenhouse, ('doordashusa',)),
-    # Snap: board not found on Greenhouse or Ashby as of 20 Dec 2026 - still needs locating.
+    ('Snap', snapapi, ()),
     ('HubSpot', greenhouse, ('hubspotjobs',)),
     ('Anthropic', greenhouse, ('anthropic',)),
     ('Scale AI', greenhouse, ('scaleai',)),

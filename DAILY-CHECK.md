@@ -64,6 +64,12 @@ have changed. Work this order and stop when you have spent a reasonable effort:
    where being wrong costs her an application. Confirm the posting is still up and the
    date has not moved. Deadlines have moved twice before: Google read 6 Nov then 13 Nov,
    and McKinsey moved 18 days from an estimate.
+   `notposted` rows live in their own **Not posted yet** tab and are deliberately kept out of
+   the industry tabs and the live-roles count — she asked for that on 20 Dec 2026, because
+   mixing them in made it impossible to see what was actually open. Keep using `notposted` for
+   anything not yet live; the tab does the separating. A role moves back to its industry tab on
+   its own as soon as its status changes.
+
 2. **Check every role whose `status` is `notposted`** — these are programmes expected
    to open. Particularly the luxury group, which opens late Nov through Feb:
    Tapestry, LVMH, PVH, Tiffany, Richemont, Estée Lauder, Nordstrom, Chanel.

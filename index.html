@@ -309,6 +309,7 @@
   <button class="tab" data-p="consulting" role="tab" aria-selected="false">Consulting<span class="cnt" id="c-consulting"></span></button>
   <button class="tab" data-p="other"      role="tab" aria-selected="false">Other Industries<span class="cnt" id="c-other"></span></button>
   <button class="tab" data-p="rolling"    role="tab" aria-selected="false">Rolling<span class="cnt" id="c-rolling"></span></button>
+  <button class="tab" data-p="watch"      role="tab" aria-selected="false">Not posted yet<span class="cnt" id="c-watch"></span></button>
   <button class="tab" data-p="consider"   role="tab" aria-selected="false">Consideration<span class="cnt" id="c-consider"></span></button>
   <button class="tab" data-p="applied"    role="tab" aria-selected="false">Applied<span class="cnt" id="c-applied"></span></button>
   <button class="tab" data-p="archived"   role="tab" aria-selected="false">Archived<span class="cnt" id="c-archived"></span></button>
@@ -320,6 +321,7 @@
 <section class="panel"        id="p-consulting" role="tabpanel"></section>
 <section class="panel"        id="p-other"      role="tabpanel"></section>
 <section class="panel"        id="p-rolling"    role="tabpanel"></section>
+<section class="panel"        id="p-watch"      role="tabpanel"></section>
 <section class="panel"        id="p-consider"   role="tabpanel"></section>
 <section class="panel"        id="p-applied"    role="tabpanel"></section>
 <section class="panel"        id="p-archived"   role="tabpanel"></section>
@@ -406,14 +408,14 @@
 
 <!-- Bump ?v= whenever data.js changes, otherwise browsers serve a stale cached copy
      and the dashboard silently shows old deadlines. -->
-<script src="data.js?v=20261220-155006-07b14d4"></script>
+<script src="data.js?v=20261220-165420-a2a59a8"></script>
 <script>
 /* Countdowns run off the real current date, not the research date, so
    "in N days" stays correct every time the dashboard is opened.
    BUILD_DATE is only the timestamp of the seed research. */
 const TODAY = (()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; })();
 const CATS = {tech:'Tech', consulting:'Consulting', other:'Other Industries'};
-const ROLE_TABS = ['all','tech','consulting','other','rolling','consider','applied','archived'];
+const ROLE_TABS = ['all','tech','consulting','other','rolling','watch','consider','applied','archived'];
 const CAT_TABS  = ['tech','consulting','other'];   // what "All Roles" pools together
 const APPLIED_DELAY_MS = 5*60*1000;                // grace period before a submitted role moves
 const PENDING_CO = 'Pending research';             // company placeholder for URL-only additions
@@ -537,10 +539,15 @@ function build(){
     const otherUnadopted = m.track==='other' && m.decision!=='added';
     m.expiredUnadopted = otherUnadopted && !!past && !appliedReady;
 
+    /* A role that has not been posted yet is not something you can act on, and
+       mixing those into the industry tabs made it impossible to tell at a glance
+       what was actually open. They get their own tab instead of being deleted:
+       the timing intelligence on them is the whole point of watching. */
     if(appliedReady)                                   m.tab='applied';
     else if(otherUnadopted && (m.decision==='dismissed' || m.expiredUnadopted))
                                                        m.tab='hidden';
     else if(m.status==='closed' || m.autoArchived)     m.tab='archived';
+    else if(m.status==='notposted')                    m.tab='watch';
     else if(otherUnadopted)                            m.tab='consider';
     else                                               m.tab = m.cat;
     return m;
@@ -550,8 +557,17 @@ function build(){
 /* ================= panels ================= */
 function panelHTML(tab){
   const isC = tab==='consider', isA = tab==='archived', isAll = tab==='all', isApp = tab==='applied',
-        isRoll = tab==='rolling';
-  const lead = isRoll ? `<div class="note"><b>Roles that take applications on a rolling basis.</b>
+        isRoll = tab==='rolling', isW = tab==='watch';
+  const lead = isW ? `<div class="note"><b>Programmes that have NOT opened yet. You cannot apply to
+      anything on this page.</b> They are kept here, out of the industry tabs, so that every role you
+      see elsewhere is one you can actually act on today.
+      <br>Any date shown here is <b>my estimate of when the programme might open</b>, usually from last
+      cycle's timing — it is not a deadline and it did not come from the employer. Several of these
+      close within days of going live (Disney says so itself; Spotify's window last cycle was two
+      weeks), so the useful move is a job alert on the company's own board rather than waiting for a
+      check to catch it.
+      <br>When one opens it moves to its industry tab automatically.</div>`
+    : isRoll ? `<div class="note"><b>Roles that take applications on a rolling basis.</b>
       No published close date — the employer reviews as applications arrive and stops when the seats are
       gone. Every date shown here is <b>my estimate</b>, not something the employer committed to, so treat
       the countdown as a prompt rather than a deadline.
@@ -610,7 +626,7 @@ function panelHTML(tab){
   </div>
   <div class="tablecard"><div class="scroll"><table>
     <thead><tr>
-      ${isC||isA?'':`${isApp?'':`<th class="ctr sortable" data-k="started" data-tab="${tab}">Started <span class="arr">▲</span></th>`}
+      ${isC||isA||isW?'':`${isApp?'':`<th class="ctr sortable" data-k="started" data-tab="${tab}">Started <span class="arr">▲</span></th>`}
       <th class="ctr sortable" data-k="submitted" data-tab="${tab}">${isApp?'Applied':'Submitted'} <span class="arr">▲</span></th>
       ${isApp?`<th class="sortable" data-k="stage" data-tab="${tab}">Stage <span class="arr">▲</span></th>`:''}`}
       <th class="sortable" data-k="deadlineSort" data-tab="${tab}" data-dir="asc">Deadline <span class="arr">▲</span></th>
@@ -735,7 +751,7 @@ function manageBtns(r){
 function render(tab){
   const g = id => document.getElementById(id+'-'+tab);
   const isC = tab==='consider', isA = tab==='archived', isAll = tab==='all', isApp = tab==='applied',
-        isRoll = tab==='rolling';
+        isRoll = tab==='rolling', isW = tab==='watch';
   const q = g('q').value.trim().toLowerCase();
   const co = g('co').value;
   const st = g('st') ? g('st').value : '';
@@ -774,10 +790,10 @@ function render(tab){
     return s.dir==='asc'? c : -c;
   });
 
-  const nCols = isC||isA ? 5 : 7;
+  const nCols = isC||isA||isW ? 5 : 7;
   g('tb').innerHTML = rows.length ? rows.map(r=>`
     <tr class="${isA?'arch':''} ${r.app.submitted&&!isApp?'done':''} ${r.decision==='dismissed'?'arch':''} ${stageClass(r)}">
-      ${isC||isA?'':`
+      ${isC||isA||isW?'':`
       ${isApp?'':`<td class="ctr"><input type="checkbox" class="appchk" data-f="started" data-key="${esc(r.key)}" ${r.app.started?'checked':''} title="Started application"></td>`}
       <td class="ctr"><input type="checkbox" class="appchk sub" data-f="submitted" data-key="${esc(r.key)}" ${r.app.submitted?'checked':''} title="Submitted application"></td>
       ${isApp?`<td>${stageCell(r)}</td>`:''}`}
@@ -1253,7 +1269,7 @@ if(SANDBOX){
    fetched with a cache-busting query (and no-store) so it always comes from the
    network; if its build id differs from the one baked into this file, the page
    says so and offers a reload. Reloading loses nothing — state is in localStorage. */
-const BUILD_ID = '20261220-155006-07b14d4';
+const BUILD_ID = '20261220-165420-a2a59a8';
 async function checkForUpdate(){
   try{
     const res = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
