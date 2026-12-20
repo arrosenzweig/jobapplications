@@ -124,9 +124,9 @@ TARGETS = [
     ('Databricks', greenhouse, ('databricks',)),
     ('Dropbox', greenhouse, ('dropbox',)),
     ('Instacart', greenhouse, ('instacart',)),
-    ('DoorDash', greenhouse, ('doordash',)),
-    ('Snap', greenhouse, ('snap',)),
-    ('HubSpot', greenhouse, ('hubspot',)),
+    ('DoorDash', greenhouse, ('doordashusa',)),
+    # Snap: board not found on Greenhouse or Ashby as of 20 Dec 2026 - still needs locating.
+    ('HubSpot', greenhouse, ('hubspotjobs',)),
     ('Anthropic', greenhouse, ('anthropic',)),
     ('Scale AI', greenhouse, ('scaleai',)),
     ('Figure AI', greenhouse, ('figureai',)),
